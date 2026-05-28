@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crazy Coffee — เอกสารช่วยตัดสินใจเรื่องพิมพ์แก้ว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,900&family=Trirong:wght@400;600;900&family=Sarabun:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#241509;--bean:#3a2412;--crema:#f6efe2;--crema-deep:#efe4d0;
+    --paper:#fbf6ec;--gold:#b8862b;--gold-bright:#d4a23e;--green:#5a6b3b;
+    --rust:#a4441f;--line:#d9c9ac;--muted:#7c6a4f;
+    --th-head:'Trirong',serif;--th-body:'Sarabun',sans-serif;--mono:'Spline Sans Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--crema);color:var(--espresso);font-family:var(--th-body);font-size:18px;line-height:1.85;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% 8%, rgba(184,134,43,.06), transparent 40%),radial-gradient(circle at 88% 92%, rgba(90,107,59,.05), transparent 45%);}
+  .wrap{max-width:900px;margin:0 auto;padding:64px 28px 96px}
+  .mast{border-bottom:3px solid var(--espresso);padding-bottom:24px}
+  .kicker{font-family:var(--th-body);font-size:13px;letter-spacing:.04em;color:var(--gold);font-weight:600}
+  h1{font-family:var(--th-head);font-weight:900;font-size:clamp(30px,5.2vw,50px);line-height:1.15;letter-spacing:0;margin:12px 0 0}
+  h1 em{font-style:normal;color:var(--gold);font-weight:900}
+  .sub{font-family:var(--th-body);font-size:18px;color:var(--muted);margin-top:12px;line-height:1.7}
+
+  /* volume strip */
+  .vol{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:34px 0 0}
+  .vol div{background:var(--paper);padding:18px 16px;text-align:center}
+  .vol .num{font-family:'Fraunces',serif;font-weight:900;font-size:28px;color:var(--bean);line-height:1}
+  .vol .lab{font-family:var(--th-body);font-size:12.5px;letter-spacing:.01em;color:var(--muted);margin-top:8px;font-weight:500}
+  @media(max-width:600px){.vol{grid-template-columns:1fr 1fr}}
+
+  section{margin-top:52px}
+  h3{font-family:var(--th-head);font-weight:600;font-size:27px;letter-spacing:0;margin-bottom:6px;display:flex;align-items:baseline;gap:14px;line-height:1.3}
+  h3 .n{font-family:var(--mono);font-size:14px;color:var(--gold);font-weight:600}
+  h3::after{content:"";flex:1;height:1px;background:var(--line);margin-bottom:8px;align-self:center}
+  p{margin-top:12px}.lead{color:var(--bean)}
+  b.hl{color:var(--rust);font-weight:700}
+
+  /* table */
+  .tbl{margin-top:24px;border:1px solid var(--line);border-radius:3px;overflow:hidden;font-size:15.5px}
+  .tbl .hr{display:grid;grid-template-columns:1.5fr 1.1fr .8fr .9fr .8fr;background:var(--espresso);color:var(--crema);font-family:var(--th-body);font-size:13px;letter-spacing:.01em;font-weight:600}
+  .tbl .hr div{padding:13px 14px}
+  .tbl .rw{display:grid;grid-template-columns:1.5fr 1.1fr .8fr .9fr .8fr;border-top:1px solid var(--line)}
+  .tbl .rw>div{padding:14px;line-height:1.6;border-right:1px solid var(--line)}
+  .tbl .rw>div:last-child{border-right:none}
+  .tbl .rw:nth-child(even){background:var(--paper)}
+  .tbl .m{font-family:var(--th-head);font-weight:600;font-size:17px;line-height:1.4}
+  .tbl .m small{display:block;font-family:var(--th-body);font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
+  .tbl .price{font-family:var(--mono);font-weight:600}
+  .yes{color:var(--green);font-weight:600}.no{color:var(--rust);font-weight:600}
+  .v{font-family:var(--th-body);font-size:13px;letter-spacing:.01em;font-weight:600}
+  .v.win{color:var(--green)}.v.alt{color:var(--gold)}.v.skip{color:var(--rust)}
+  @media(max-width:680px){
+    .tbl .hr{display:none}
+    .tbl .rw{grid-template-columns:1fr 1fr}
+    .tbl .rw>div{border-right:none;border-bottom:1px dotted var(--line)}
+    .tbl .rw>div.m{grid-column:1/-1;background:var(--crema-deep)}
+  }
+
+  .rec{background:var(--espresso);color:var(--crema);border-radius:3px;padding:30px 34px;margin-top:30px;position:relative;overflow:hidden}
+  .rec::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 60%,rgba(212,162,62,.13));pointer-events:none}
+  .rec h3{color:var(--crema);border:none}.rec h3::after{display:none}
+  .rec h3 .n{color:var(--gold-bright)}
+  .rec p{color:#e4d6bd}.rec b{color:var(--gold-bright);font-weight:700}
+  ol.steps{margin-top:14px;padding:0;counter-reset:s;list-style:none}
+  ol.steps li{position:relative;padding:13px 0 13px 46px;border-top:1px solid rgba(212,162,62,.22);color:#ede2cd;line-height:1.7}
+  ol.steps li:first-child{border-top:none}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--espresso);font-family:var(--mono);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  ol.steps b{color:#fff;font-weight:700}
+
+  .lever{background:var(--crema-deep);border:1px dashed var(--gold);border-radius:3px;padding:24px 28px;margin-top:26px}
+  .lever h4{font-family:var(--th-head);font-size:21px;margin-bottom:8px;font-weight:600}
+  .lever b{font-weight:700;color:var(--rust)}
+
+  .checklist{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:3px;padding:22px 26px}
+  .checklist h4{font-family:var(--th-head);font-size:21px;margin-bottom:12px;font-weight:600}
+  .checklist ul{list-style:none}
+  .checklist li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65}
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{content:"›";position:absolute;left:6px;top:9px;color:var(--gold);font-family:var(--mono);font-weight:600}
+  .checklist b{font-weight:700}
+
+  .note{font-size:15px;color:var(--muted);margin-top:18px;line-height:1.7}
+  .note b{font-weight:600;color:var(--bean)}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--th-body);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker">Crazy Coffee · งานพิมพ์แก้ว · เอกสารช่วยตัดสินใจ</div>
+    <h1>แก้วมีแค่ <em>แบบเดียว</em> นั่นคือข้อได้เปรียบ</h1>
+    <div class="sub">แก้วพลาสติกใส 22 ออนซ์ คิดเป็น 90% ของยอดขาย โลโก้ 4 สี ต่อไปนี้คือวิธีที่เหมาะที่สุด ราคาโดยประมาณ และสิ่งที่ต้องระบุเวลาขอใบเสนอราคา</div>
+  </header>
+
+  <div class="vol">
+    <div><div class="num">~40</div><div class="lab">แก้ว / วันทำการ</div></div>
+    <div><div class="num">~1,000</div><div class="lab">แก้วเย็น / เดือน</div></div>
+    <div><div class="num">10–14k</div><div class="lab">แก้วเย็น / ปี</div></div>
+    <div><div class="num">~100</div><div class="lab">แก้วร้อน / เดือน</div></div>
+  </div>
+  <p class="note">คำนวณจาก 30–50 แก้ว/วัน จันทร์–เสาร์ โดย 90% เป็นแก้วเย็น (ใส 22 ออนซ์) และ 10% เป็นแก้วร้อน การตัดสินใจทั้งหมดจึงอยู่ที่ <b>แก้วใบเดียว</b> จริงๆ คือแก้วใส 22 ออนซ์</p>
+
+  <section>
+    <h3><span class="n">01</span> ทำไมโลโก้ของคุณถึงใช้วิธีพิมพ์ที่ถูกที่สุดไม่ได้</h3>
+    <p class="lead">ตัวเลือกที่สั่งขั้นต่ำน้อย (เช่น สกรีนตั้งแต่ 20 ใบ) ถูกออกแบบมาสำหรับงาน <b class="hl">1–2 สีแบบเรียบ</b> แต่ละสีต้องใช้บล็อกสกรีนแยกและมีค่าเซ็ตอัปของตัวเอง และการสกรีนทำสีไล่เฉด (gradient) หรือภาพวาดที่มีรายละเอียดละเอียดไม่ได้จริงๆ สีทองแบบไล่เฉดและภาพแก้วที่วาดด้วยมือของคุณคือสิ่งที่จะหายไปพอดี</p>
+    <p>สำหรับโลโก้ 4 สีเต็มรูปแบบ เหลือเทคโนโลยีที่ใช้ได้จริงเพียงสองแบบ คือ <b style="color:var(--green);font-weight:700">ดิจิทัล UV</b> (ยืดหยุ่น สั่งขั้นต่ำน้อยหรือไม่มีขั้นต่ำ พิมพ์สีไล่เฉดได้ แต่ราคาต่อใบสูงกว่า) และ <b style="color:var(--green);font-weight:700">ออฟเซ็ต/โรงงาน</b> (ราคาต่อใบถูกที่สุด แต่ขั้นต่ำ 5,000–10,000 ใบ) จุดคุ้มทุนอยู่ที่ราวๆ 1,000 ใบ — ต่ำกว่านั้นดิจิทัลถูกกว่า สูงกว่านั้นออฟเซ็ตคุ้มกว่า ซึ่งยอดของคุณอยู่เหนือจุดนั้น</p>
+  </section>
+
+  <section>
+    <h3><span class="n">02</span> วิธีพิมพ์แต่ละแบบที่ยอดขายของคุณ</h3>
+    <div class="tbl">
+      <div class="hr"><div>วิธี</div><div>พิมพ์โลโก้ 4 สีได้ไหม</div><div>ขั้นต่ำ</div><div>ราคา/ใบ</div><div>สรุป</div></div>
+
+      <div class="rw">
+        <div class="m">ออฟเซ็ต / โรงงาน<small>สีเต็ม พิมพ์บนแก้ว</small></div>
+        <div><span class="yes">ได้ — เต็มรูปแบบ</span><br>ไล่เฉด + รายละเอียดได้</div>
+        <div>5,000–10,000</div>
+        <div><span class="price">$0.10–0.30</span></div>
+        <div><span class="v win">★ ตัวเลือกหลัก</span></div>
+      </div>
+
+      <div class="rw">
+        <div class="m">ดิจิทัล UV<small>สีเต็ม พิมพ์บนแก้ว</small></div>
+        <div><span class="yes">ได้ — เต็มรูปแบบ</span><br>ไล่เฉด + รายละเอียดได้</div>
+        <div>น้อย / ไม่มี</div>
+        <div><span class="price">$0.40–1.00</span></div>
+        <div><span class="v alt">เริ่ม / ทดลอง</span></div>
+      </div>
+
+      <div class="rw">
+        <div class="m">สกรีน<small>ตัวเลือกขั้นต่ำน้อย</small></div>
+        <div><span class="no">ไม่ได้</span><br>ต้องลดเหลือ 1–2 สี</div>
+        <div>~20+</div>
+        <div><span class="price">$0.05–0.25</span><br><small style="color:var(--muted)">+ ค่าเซ็ตอัป/สี</small></div>
+        <div><span class="v skip">ต่อเมื่อลดทอนโลโก้</span></div>
+      </div>
+
+      <div class="rw">
+        <div class="m">ฉลากหุ้ม / ฉลากชริงก์<small>พิมพ์แล้วนำมาติด</small></div>
+        <div><span class="yes">ได้ — เต็มรูปแบบ</span></div>
+        <div>ปานกลาง</div>
+        <div>ค่าฉลาก + แรงงาน</div>
+        <div><span class="v skip">เพิ่มงานรายวัน</span></div>
+      </div>
+
+      <div class="rw">
+        <div class="m">สติกเกอร์สีเต็ม<small>แผนปัจจุบันของคุณ</small></div>
+        <div><span class="yes">ได้ — เต็มรูปแบบ</span></div>
+        <div>ไม่มี</div>
+        <div>แพงสุด + ค่าแก้ว</div>
+        <div><span class="v skip">ใช้กับแก้วร้อนเท่านั้น</span></div>
+      </div>
+    </div>
+    <p class="note">ตัวเลขราคาต่อใบประมาณการจากข้อมูลต้นทุนงานพิมพ์ทั่วโลกในปัจจุบัน <b>ยังไม่ใช่ใบเสนอราคาจากผู้ผลิตในไทย</b> จึงควรใช้เป็นภาพรวมของการตัดสินใจ ไม่ใช่ราคาสุดท้าย โรงพิมพ์ในกรุงเทพฯ น่าจะให้ราคาเท่ากับหรือต่ำกว่าช่วงล่าง</p>
+  </section>
+
+  <section class="rec">
+    <h3><span class="n">03</span> สิ่งที่ผมแนะนำให้ทำ</h3>
+    <p>คุณมีเงื่อนไขที่ดีที่สุดสำหรับการพิมพ์แก้ว คือ <b>ขนาดเดียว ดีไซน์เดียว ยอดขายสม่ำเสมอ และโลโก้ที่เสร็จสมบูรณ์แล้ว</b> ลงทุนพิมพ์แก้วเย็นไปเลย และอย่าเปลืองยอดสั่งผลิตไปกับแก้วร้อน</p>
+    <ol class="steps">
+      <li><b>แก้วเย็น 22 ออนซ์ → พิมพ์ออฟเซ็ตจากโรงงาน สีเต็ม</b> ขอใบเสนอราคาทั้งที่ 5,000 และ 10,000 ใบ การสั่ง 5,000 ใบคือสต็อกประมาณ 5 เดือน และราคาต่อใบควรจะถูกที่สุดอย่างเห็นได้ชัด นี่คือแก้วที่ลูกค้าถือเดินผ่านสถานี BTS จึงคู่ควรกับโลโก้พรีเมียมเต็มรูปแบบ</li>
+      <li><b>ถ้าเงินก้อนแรกหรือการผูกมัด 5,000 ใบดูหนักเกินไป ให้เริ่มด้วยดิจิทัล UV</b> สั่งราว 1,000–2,000 ใบก่อน สีเต็ม ไม่มีขั้นต่ำสูง ลองดูว่าหน้าตาเป็นอย่างไรในมือลูกค้าจริง แล้วค่อยเปลี่ยนไปสั่งออฟเซ็ตเมื่อมั่นใจ</li>
+      <li><b>แก้วร้อน → สติกเกอร์สีเต็มติดบนแก้วเปล่า</b> ~100 ใบ/เดือน ติดเองด้วยมือได้สบาย ไม่มีค่าเซ็ตอัป ไม่ต้องสต็อกแก้วเป็นปีๆ นี่คือจุดเดียวที่สติกเกอร์คุ้มจริง</li>
+      <li><b>เก็บไอเดียโลโก้แบบสีเดียวเรียบง่ายไว้ใช้กับอย่างอื่น</b> เช่น ถุง กระดาษเช็ดปาก ใบเสร็จ บัตรสะสมแต้ม โดยใช้ตรายางราคาถูก — แต่ไม่ใช่กับแก้ว</li>
+    </ol>
+  </section>
+
+  <div class="lever">
+    <h4>ปุ่มลดราคา — และปุ่มที่ผมไม่แนะนำ</h4>
+    <p>ถ้าใบเสนอราคาแบบ 4 สีเต็มออกมาสูง ทางลัดที่น่าหยิบใช้คือลดเหลือสกรีน 2 สี <b>ผมไม่แนะนำ</b> เพราะมันทำลายสีทองไล่เฉดและภาพประกอบที่เป็นเหตุผลของความพรีเมียม ปุ่มที่ดีกว่าคือ <b>จำนวนสั่งผลิต</b> — การเพิ่มจาก 5,000 เป็น 10,000 ใบ มักทำให้ราคาต่อใบลดลง 30–40% และแก้วก็ไม่มีวันหมดอายุ จงประหยัดด้วยการสั่งทีเดียว ไม่ใช่ด้วยการลดคุณภาพงานพิมพ์</p>
+  </div>
+
+  <section>
+    <h3><span class="n">04</span> ใส่รายละเอียดนี้ในทุกการขอใบเสนอราคา</h3>
+    <div class="checklist">
+      <h4>สเปกที่ต้องส่งให้โรงพิมพ์</h4>
+      <ul>
+        <li>แก้ว: PET ใส 22 ออนซ์ สำหรับเครื่องดื่มเย็น ขนาดเดียว ทรงกระบอกมาตรฐาน (ไม่ทำแม่พิมพ์พิเศษ)</li>
+        <li>งานพิมพ์: 4 สีเต็ม (น้ำตาล ทอง ขาว เขียว) — ถามให้ชัดว่าเป็น <b>ดิจิทัล UV หรือออฟเซ็ต</b> เพราะเป็นตัวกำหนดคุณภาพของสีไล่เฉด</li>
+        <li><b>พื้นรองสีขาว (white underbase):</b> ยืนยันว่ามีการพิมพ์หมึกขาวรองหลังโลโก้ เพื่อให้มองเห็นชัดบนเครื่องดื่มเย็น — สำคัญมากสำหรับแก้วใส</li>
+        <li>สีทอง: ถามว่าทำสีทองเมทัลลิกด้วยวิธีไหน — สีโปรเซส สีพิเศษ (spot) หรือฟอยล์ — เพราะมีผลต่อราคา</li>
+        <li>จำนวนที่ขอราคา: 1,000 (ดิจิทัล), 5,000 และ 10,000 (ออฟเซ็ต) เพื่อให้เห็นแนวโน้มราคาต่อใบ</li>
+        <li>ขอตัวอย่างจริง / ปรู๊ฟงานพิมพ์ ก่อนตัดสินใจสั่งผลิตเต็มจำนวน</li>
+        <li>ขอราคาฝาและหลอดที่เข้าชุดกันในใบเสนอราคาเดียวกัน</li>
+      </ul>
+    </div>
+    <p class="note">ส่งไปที่: Gogoprint TH, IPrint Cup, Hong Thai และโรงพิมพ์ในกรุงเทพฯ อีกหนึ่งถึงสองเจ้า (ค้นหา "พิมพ์แก้วพลาสติก") ใช้สเปกเดียวกันทั้งหมด เพื่อเปรียบเทียบบนพื้นฐานเดียวกัน</p>
+  </section>
+
+  <footer>Crazy Coffee — เอกสารทำงานภายใน · การตัดสินใจพิมพ์แก้วเย็น · จัดทำสำหรับ Sven</footer>
+
+</div>
+</body>
+</html>
